@@ -28,7 +28,7 @@ load_to_mongo:
     - echo "Installing tools..."
     - apk add --no-cache docker-compose python3 py3-pip
     - echo "Starting MongoDB container..."
-    - docker-compose -f docker-compose.ci.yml up -d
+    - docker-compose -f .gitlab-docker-compose.yaml up -d
     - echo "Waiting for MongoDB to be ready..."
     - |
       for i in $(seq 1 30); do
