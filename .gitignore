@@ -1,0 +1,5 @@
+recommender/__pycache__/
+utils/__pycache__/
+data_processing/__pycache__/
+product_recommender/__pycache__/
+database/__pycache__/

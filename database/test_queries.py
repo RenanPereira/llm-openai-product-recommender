@@ -1,0 +1,62 @@
+from database.mongo_queries import *
+
+
+if __name__ == "__main__":
+    # Commonly bought with
+    print("\nCommonly bought with 'Nintendo Switch':")
+    for item in get_products_bought_with("Nintendo Switch", 5, 'commonly'):
+        print(f"- {item['name']} (times bought together: {item['times_bought_together']})")
+
+    # Rarely bought with
+    print("\nRarely bought with 'Nintendo Switch':")
+    for item in get_products_bought_with("Nintendo Switch", 5, 'rarely'):
+        print(f"- {item['name']} (times bought together: {item['times_bought_together']})")
+
+    # Top 3 best-selling games
+    print("\nTop 3 best-selling Games:")
+    for p in get_products_by_category_sorted("Games", 3, "best"):
+        print(f"- {p['name']} ({p['times_sold']} sold)")
+
+    # Bottom 2 worst-selling games
+    print("\nBottom 2 worst-selling Games:")
+    for p in get_products_by_category_sorted("Games", 2, "worst"):
+        print(f"- {p['name']} ({p['times_sold']} sold)")
+
+    # Find product by name
+    print("\nProduct lookup for 'Mario Kart 8 Deluxe':")
+    product = find_product_by_name("Mario Kart 8 Deluxe")
+    if product:
+        print(f"- Found: {product['name']} (category: {product['category_group']})")
+    else:
+        print("- Product not found.")
+
+    # Solo sales count
+    print("\nSolo sales for 'Nintendo Switch':")
+    solo_count = get_solo_sales("Nintendo Switch")
+    print(f"- Sold alone: {solo_count}")
+
+    # Get top games above age
+    print("\nGet top games above age:")
+    for item in get_top_games_for_age("above", 7, 5):
+        print(f"- {item['name']} (times sold: {item['times_sold']})")
+
+    # Get top games below age
+    print("\nGet top games above age:")
+    for item in get_top_games_for_age("below", 7, 5):
+        print(f"- {item['name']} (times sold: {item['times_sold']})")
+
+    # Most Commonly Co-Purchased Products
+    print("\nMost commonly co-purchased products with any other product:")
+    for product in get_most_common_copurchases_with_any_product(10):
+        print(f"- {product['name']} (product_id: {product['product_id']})")
+
+    # Game Type Lookup
+    print("\nGetting game type for 'Zelda: Tears of the Kingdom':")
+    result = get_game_type_by_name("Zelda: Tears of the Kingdom")
+    print(f"'{result['name']}' is a '{result['type']}' game.")
+
+    # Top Games by Type Test
+    print("\nTop 3 best-selling Adventure games:")
+    top_adventure_games = get_top_games_by_type("Adventure", 3)
+    for index, game in enumerate(top_adventure_games, start=1):
+        print(f"{index}. {game['name']} — {game['times_sold']} copies sold")
