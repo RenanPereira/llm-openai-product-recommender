@@ -3,31 +3,29 @@ stages:
 
 load_to_mongo:
   stage: load
-  image: python:3.10
+  image: docker:20.10.16
   services:
     - docker:dind
   variables:
     DOCKER_HOST: tcp://docker:2375/
     DOCKER_DRIVER: overlay2
   before_script:
-    - apt-get update && apt-get install -y docker.io docker-compose
-    - pip install -r requirements.txt
+    - apk add --no-cache docker-compose
   script:
     - echo "Starting MongoDB with Docker Compose..."
-    - docker-compose up -d
-    - echo "Waiting for MongoDB to be ready..."
-    - docker ps -a
-    - docker ps -qf "name=mongo"
-    - |
-      for i in {1..4}; do
-        if docker exec mongo mongo --eval "db.stats()" >/dev/null 2>&1; then
-          echo "MongoDB is ready."
-          break
-        fi
-        echo "Waiting for MongoDB... ($i/4)"
-        sleep 5
-      done
-    - echo "Loading data into MongoDB..."
-    - python3 -m database.load_jsonl_to_mongodb --mongo_client_uri mongodb://mongo:27017 --db_name product_db --collection_name products --jsonl_path database/enriched_products.jsonl --index_config_path database/index.config
+    - docker-compose -f up -d
+    - echo "Sleeping to allow MongoDB to initialize..."
+    - sleep 10
+    - echo "Running Python loader inside Docker..."
+    - docker run --rm \
+        --network bridge \
+        -v "$PWD:/app" \
+        -w /app \
+        python:3.10 \
+        sh -c "pip install -r requirements.txt && python3 -m database.load_jsonl_to_mongodb \
+          --mongo_client_uri mongodb://mongo:27017 \
+          --db_name product_db \
+          --collection_name products \
+          --jsonl_path database/enriched_products.jsonl \
+          --index_config_path database/index.config"
   when: manual
-
