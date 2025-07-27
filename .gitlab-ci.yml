@@ -13,7 +13,7 @@ load_to_mongo:
     - apk add --no-cache docker-compose
   script:
     - echo "Starting MongoDB with Docker Compose..."
-    - docker-compose -f up -d
+    - docker-compose up -d
     - echo "Sleeping to allow MongoDB to initialize..."
     - sleep 10
     - echo "Running Python loader inside Docker..."
