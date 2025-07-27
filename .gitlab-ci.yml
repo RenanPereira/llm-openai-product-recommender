@@ -14,7 +14,7 @@ load_to_mongo:
     - pip install -r requirements.txt
   script:
     - echo "Starting MongoDB with Docker Compose..."
-    - docker-compose -f docker/docker-compose.yml up -d
+    - docker-compose up -d
     - echo "Waiting for MongoDB to be ready..."
     - |
       for i in {1..10}; do
