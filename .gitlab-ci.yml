@@ -1,5 +1,20 @@
 stages:
+  - generate
   - load
+
+generate_jsonl:
+  stage: generate
+  image: python:3.10
+  script:
+    - echo "Installing dependencies..."
+    - pip install -r requirements.txt
+    - echo "Processing data and generating JSONL file..."
+    - python3 -m data_processing.process_product_data --json_input raw_data/dataset.json --excel_input raw_data/Nintendo_Cooccurrence_Matrix.xlsx --output database/enriched_products.jsonl
+  artifacts:
+    paths:
+      - database/enriched_products.jsonl
+    expire_in: 1 hour
+  when: manual
 
 load_to_mongo:
   stage: load
@@ -10,22 +25,24 @@ load_to_mongo:
     DOCKER_HOST: tcp://docker:2375/
     DOCKER_DRIVER: overlay2
   before_script:
-    - apk add --no-cache docker-compose
+    - apk add --no-cache docker-compose python3 py3-pip
   script:
     - echo "Starting MongoDB with Docker Compose..."
     - docker-compose up -d
-    - echo "Sleeping to allow MongoDB to initialize..."
-    - sleep 10
-    - echo "Running Python loader inside Docker..."
-    - docker run --rm \
-        --network bridge \
-        -v "$PWD:/app" \
-        -w /app \
-        python:3.10 \
-        sh -c "pip install -r requirements.txt && python3 -m database.load_jsonl_to_mongodb \
-          --mongo_client_uri mongodb://mongo:27017 \
-          --db_name product_db \
-          --collection_name products \
-          --jsonl_path database/enriched_products.jsonl \
-          --index_config_path database/index.config"
+    - echo "Waiting for MongoDB to be ready..."
+    - |
+      for i in {1..10}; do
+        if docker exec $(docker ps -qf "name=mongo") mongo --eval "db.stats()" >/dev/null 2>&1; then
+          echo "MongoDB is ready."
+          break
+        fi
+        echo "Waiting for MongoDB... ($i/10)"
+        sleep 5
+      done
+    - echo "Loading data into MongoDB..."
+    - pip3 install -r requirements.txt
+    - python3 -m database.load_jsonl_to_mongodb --mongo_client_uri mongodb://localhost:27017 --db_name product_db --collection_name products --jsonl_path database/enriched_products.jsonl --index_config_path database/index.config
+  needs:
+    - job: generate_jsonl
+      artifacts: true
   when: manual
