@@ -30,17 +30,12 @@ load_to_mongo:
     - echo "Starting MongoDB container..."
     - docker-compose -f .gitlab-docker-compose.yaml up -d
     - echo "Waiting for MongoDB to be ready..."
-    - |
-      for i in $(seq 1 30); do
-        if docker exec mongo mongo --eval "db.stats()" >/dev/null 2>&1; then
-          echo "MongoDB is up!"
-          break
-        fi
-        echo "Waiting... ($i)"
-        sleep 2
-      done
-    - echo "Installing Python dependencies..."
-    - pip3 install -r requirements.txt
+    - sleep 10
+    - docker ps -a
+    - echo "Setting up Python virtual environment..."
+    - python3 -m venv venv
+    - . venv/bin/activate
+    - pip install -r requirements.txt
     - echo "Running MongoDB interaction script..."
     - python3 -m database.load_jsonl_to_mongodb --mongo_client_uri mongodb://localhost:27017 --db_name product_db --collection_name products --jsonl_path database/enriched_products.jsonl --index_config_path database/index.config
   when: manual
