@@ -8,10 +8,8 @@ generate_jsonl:
     - echo "Installing dependencies..."
     - pip install -r requirements.txt
     - echo "Processing data and generating JSONL file..."
-    - python3 -m data_processing.process_product_data \
-        --json_input raw_data/dataset.json \
-        --excel_input raw_data/Nintendo_Cooccurrence_Matrix.xlsx \
-        --output database/enriched_products.jsonl
+    - python3 -m data_processing.process_product_data --json_input raw_data/dataset.json --excel_input raw_data/Nintendo_Cooccurrence_Matrix.xlsx \
+      --output database/enriched_products.jsonl
   artifacts:
     paths:
       - database/enriched_products.jsonl
