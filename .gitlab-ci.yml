@@ -1,5 +1,6 @@
 stages:
   - generate
+  - load
 
 generate_jsonl:
   stage: generate
@@ -13,4 +14,32 @@ generate_jsonl:
     paths:
       - database/enriched_products.jsonl
     expire_in: 1 hour
+  when: manual
+
+load_to_mongo:
+  stage: load
+  image: docker:20.10.16
+  services:
+    - docker:dind
+  variables:
+    DOCKER_HOST: tcp://docker:2375/
+    DOCKER_DRIVER: overlay2
+  before_script:
+    - apk add --no-cache docker-compose python3 py3-pip
+  script:
+    - echo "Starting MongoDB with Docker Compose..."
+    - docker-compose up -d
+    - echo "Waiting for MongoDB to be ready..."
+    - |
+      for i in {1..10}; do
+        if docker exec $(docker ps -qf "name=mongo") mongo --eval "db.stats()" >/dev/null 2>&1; then
+          echo "MongoDB is ready."
+          break
+        fi
+        echo "Waiting for MongoDB... ($i/10)"
+        sleep 5
+      done
+  needs:
+    - job: generate_jsonl
+      artifacts: true
   when: manual
