@@ -39,6 +39,9 @@ load_to_mongo:
         echo "Waiting for MongoDB... ($i/10)"
         sleep 5
       done
+    - echo "Loading data into MongoDB..."
+    - pip3 install -r requirements.txt
+    - python3 -m database.load_jsonl_to_mongodb --mongo_client_uri mongodb://localhost:27017 --db_name product_db --collection_name products --jsonl_path database/enriched_products.jsonl --index_config_path database/index.config
   needs:
     - job: generate_jsonl
       artifacts: true
