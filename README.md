@@ -40,7 +40,19 @@ export MONGO_URI="mongodb://localhost:27017"
 export OPENAI_API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 python3 -m product_recommender.process_user_request
 ```
-An OpenAI key is necessary in order to call LLM. Substitute the value for the OpenAI key in the command above.
+An OpenAI key is necessary in order to call LLM. Substitute the value for the OpenAI key in the command above. If calling the agent like above the user will be prompted with the following:
+```
+Get Nintendo Switch product recommendations from a Large Language Model agent based on selling data. Ask away!
+Please enter your request:
+```
+So the user can enter the request in-line. Another way to execute a given request is to simply execute:
+```
+python3 -m product_recommender.process_user_request --user_request=$USER_CUSTOM_REQUEST
+```
+So, for instance, one can run:
+```
+python3 -m product_recommender.process_user_request --user_request="I want to buy a game for my nephew, at Store A, who is 5 years old. We loved Super Mario Odyssey, but I cannot buy a game from this family as he already has all Super Mario games."
+```
 
 Additionally, for testing queries to the Mongo DB without calling the product recommender agent, execute the following commands after loading the data to the database.
 ```
