@@ -28,11 +28,7 @@ load_to_mongo:
     - apk add --no-cache docker-compose python3 py3-pip
   script:
     - echo "Starting MongoDB with Docker Compose..."
-    - docker-compose up -d
-    - echo "Waiting for MongoDB to be ready..."
-    - sleep 10
+    - docker-compose -f .gitlab-docker-compose.yaml up -d
     - docker ps -a
-    - echo "Loading data into MongoDB..."
-    - pip3 install -r requirements.txt
-    - python3 -m database.load_jsonl_to_mongodb --mongo_client_uri mongodb://localhost:27017 --db_name product_db --collection_name products --jsonl_path database/enriched_products.jsonl --index_config_path database/index.config
+    - python3 -m database.load_jsonl_to_mongodb --mongo_client_uri mongodb://mongo:27017 --db_name product_db --collection_name products --jsonl_path /app/database/enriched_products.jsonl --index_config_path /app/database/index.config
   when: manual
