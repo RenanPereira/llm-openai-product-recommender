@@ -27,17 +27,18 @@ python3 -m product_recommender.process_user_request
 # Improvements
 
 ## General
-- Finishing improving database module
-- Improve product_recommender module
-- Add description to every property
-- Check every query to see if has the best name and description
-- List tools used when user provides query in the logs
-
-- Validate JSON structure before normalization
+- Add user input when running the process_user_request: wait for string if no inputs are given. If one input is given, use it as user input;
+- Improve output after user request;
+- Add a few more queries queries;
+- Improve product_recommender module;
+- Add description to every property, check every query to see if has the best name and description;
+- List tools used when user provides query in the logs;
+- Add introduction documentation;
+- Validate JSON structure before transforming the product data
 - Check if matrix is symmetrical and handle asymmetrical matrices if they ever occur
 - Validate DataFrame shape and types
 - Ensure try-except block are used where necessary for helpful debugging
-- Normalize the values for all data entries?
+- Normalize the name values for all data entries?
 - Create class that creates object provided json; In such class create validation methods;
 - At the moment, when reading the json file, the code looks for "Store" in order to set the store_sales dictionary. This can be a problem if the in the json is shown the "real" name of the store such as "Amazon", "Worten", "Fnac", etc;
 - Write proper tests for the queries made to the mongo DB. Mocking the DB might be a solution;
@@ -50,19 +51,8 @@ python3 -m product_recommender.process_user_request
 - Add logging flags
 
 ## DevOps Functionalities
-- Create docker image to execute the product_recommender module
 - Create docker image to execute api;
-
-
-While developing this proof of concept I had to instal the following packages:
-- sudo apt install docker-compose
-- sudo apt install uvicorn
-- sudo apt install jq
-- pip install pandas
-- pip install openpyxl
-- pip install pymongo
-- pip install fastapi
-- pip install openai
+- Create pipelines with tests depending on branch name
 
 
 # Docker Stuff
