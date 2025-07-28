@@ -17,6 +17,9 @@ from product_recommender.tools_interface import tools, invoke_tool_handler
 # Initialize OpenAI client
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 openai_model = "gpt-4-0613"
+openai_model = os.getenv("OPENAI_MODEL", "gpt-4-0613")
+if "OPENAI_MODEL" not in os.environ:
+    print("Warning: OPENAI_MODEL not set, defaulting to 'gpt-4-0613'.")
 
 
 # Ask the agent a question and optionally use tools

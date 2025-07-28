@@ -22,7 +22,7 @@ The next step is to load the data to the Mongo DB. This can be done by first ins
 ```
 docker-compose up -d
 ```
-The `docker-compose.yaml` provided also includes a container for Mongo Express, allowing an User Interface to analyze the database. Locally, access http://localhost:8081 for the Mongo DB express, user and password are defined in the `docker-compose.yaml`.
+The `docker-compose.yaml` provided also includes a container for Mongo Express, allowing an User Interface to analyze the database. Locally, access http://localhost:8081 for the Mongo DB express, user and password are defined in the `docker-compose.yaml`. It additionally includes a python container which is built from the `Dockerfile` in the root of the project. This python container can also be used to execute the code (use commands `docker-compose exec python ...`).
 
 The next step is to load the data in to the Mongo DB. After the Mongo client is up and running the data can be loaded to the DB executing the following command in the root folder of the project:
 ```
@@ -40,7 +40,19 @@ export MONGO_URI="mongodb://localhost:27017"
 export OPENAI_API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 python3 -m product_recommender.process_user_request
 ```
-An OpenAI key is necessary in order to call LLM. Substitute the value for the OpenAI key in the command above.
+An OpenAI key is necessary in order to call LLM. Substitute the value for the OpenAI key in the command above. If calling the agent like above the user will be prompted with the following:
+```
+Get Nintendo Switch product recommendations from a Large Language Model agent based on selling data. Ask away!
+Please enter your request:
+```
+So the user can enter the request in-line. Another way to execute a given request is to simply execute:
+```
+python3 -m product_recommender.process_user_request --user_request=$USER_CUSTOM_REQUEST
+```
+So, for instance, one can run:
+```
+python3 -m product_recommender.process_user_request --user_request="I want to buy a game for my nephew, at Store A, who is 5 years old. We loved Super Mario Odyssey, but I cannot buy a game from this family as he already has all Super Mario games."
+```
 
 Additionally, for testing queries to the Mongo DB without calling the product recommender agent, execute the following commands after loading the data to the database.
 ```
@@ -64,11 +76,8 @@ For these tests to be correctly configured the secret variables, `MONGO_URI`, `O
 In this section we list some improvements that can be applied to the project.
 
 ## General
-- Improve product_recommender module;
-- Add description to every property, check every query to see if has the best name and description;
-- Add a few more queries queries;
 - Improve documentation;
-- Change `openai_model = "gpt-4-0613"` to enviroment variable;
+- Add more queries queries;
 - List tools used when user provides query in the logs;
 - Improve parts of the python code (e.g., try using always input and output types, add more logging, add try/except blocks, etc);
 - Validate JSON structure before transforming the product data;

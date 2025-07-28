@@ -54,7 +54,7 @@ def recommend_popular_products_in_category(req: CategoryRequest):
 @app.post("/products/find")
 def find_product(req: ProductNameRequest):
     try:
-        product = find_product_by_name(req.product_name)
+        product = get_product_by_name(req.product_name)
         if not product:
             raise HTTPException(status_code=404, detail="Product not found")
         return product

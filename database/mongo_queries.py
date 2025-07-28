@@ -46,7 +46,7 @@ def get_products_by_category_sorted(category: str, top_n: int, sort_order: str):
     return list(products)
 
 
-def find_product_by_name(product_name: str):
+def get_product_by_name(product_name: str):
     norm_name = normalize_name(product_name)
     product = collection.find_one({"normalized_name": norm_name}, {"_id": 0})
 
@@ -62,15 +62,30 @@ def get_solo_sales(product_name: str):
     return product.get("sold_alone", 0)
 
 
-def get_top_sellers(limit: int):
-    products = collection.find({}, {"_id": 0}).sort("times_sold", -1).limit(limit)
+def get_best_or_worst_sellers(limit: int, sort_order: str):
+    if sort_order not in ("best", "worst"):
+        raise ValueError("sort_order must be 'best' or 'worst'")
+    
+    if sort_order=="best":
+        sort_direction = -1
+    else:
+        sort_direction = 1
+    
+    products = collection.find({}, {"_id": 0}).sort("times_sold", sort_direction).limit(limit)
 
     return list(products)
 
 
-def get_top_games_for_age(direction: str, age: int, top_n: int):
+def get_games_for_age_sorted(direction: str, age: int, top_n: int, sort_order: str):
     if direction not in ("above", "below"):
         raise ValueError("Direction must be 'above' or 'below'")
+    if sort_order not in ("best", "worst"):
+        raise ValueError("sort_order must be 'best' or 'worst'")
+
+    if sort_order=="best":
+        sort_direction = -1
+    else:
+        sort_direction = 1
     
     operator = "$gte" if direction == "above" else "$lte"
 
@@ -79,7 +94,7 @@ def get_top_games_for_age(direction: str, age: int, top_n: int):
         "min_age": {operator: age}
     }
 
-    products = collection.find(query, {"_id": 0}).sort("times_sold", -1).limit(top_n)
+    products = collection.find(query, {"_id": 0}).sort("times_sold", sort_direction).limit(top_n)
 
     return list(products)
 
@@ -122,11 +137,19 @@ def get_game_type_by_name(product_name: str):
     return {"name": product["name"], "type": game_type}
 
 
-def get_top_games_by_type(game_type: str, top_n: int):
+def get_games_by_type_sorted(game_type: str, top_n: int, sort_order: str):
+    if sort_order not in ("best", "worst"):
+        raise ValueError("sort_order must be 'best' or 'worst'")
+    
+    if sort_order=="best":
+        sort_direction = -1
+    else:
+        sort_direction = 1
+
     query = {
         "category": "Game",
         "type": {"$regex": f"^{game_type}$", "$options": "i"}  # case insensitive match
     }
 
-    products = collection.find(query, {"_id": 0}).sort("times_sold", -1).limit(top_n)
+    products = collection.find(query, {"_id": 0}).sort("times_sold", sort_direction).limit(top_n)
     return list(products)
