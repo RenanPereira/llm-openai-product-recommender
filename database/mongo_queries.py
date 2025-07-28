@@ -122,11 +122,19 @@ def get_game_type_by_name(product_name: str):
     return {"name": product["name"], "type": game_type}
 
 
-def get_top_games_by_type(game_type: str, top_n: int):
+def get_games_by_type_sorted(game_type: str, top_n: int, sort_order: str):
+    if sort_order not in ("best", "worst"):
+        raise ValueError("sort_order must be 'best' or 'worst'")
+    
+    if sort_order=="best":
+        sort_direction = -1
+    else:
+        sort_direction = 1
+
     query = {
         "category": "Game",
         "type": {"$regex": f"^{game_type}$", "$options": "i"}  # case insensitive match
     }
 
-    products = collection.find(query, {"_id": 0}).sort("times_sold", -1).limit(top_n)
+    products = collection.find(query, {"_id": 0}).sort("times_sold", sort_direction).limit(top_n)
     return list(products)

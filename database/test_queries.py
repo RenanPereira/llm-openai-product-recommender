@@ -55,8 +55,14 @@ if __name__ == "__main__":
     result = get_game_type_by_name("Zelda: Tears of the Kingdom")
     print(f"'{result['name']}' is a '{result['type']}' game.")
 
-    # Top Games by Type Test
+    # Test for best-selling games
     print("\nTop 3 best-selling Adventure games:")
-    top_adventure_games = get_top_games_by_type("Adventure", 3)
+    top_adventure_games = get_games_by_type_sorted("Adventure", 3, "best")
     for index, game in enumerate(top_adventure_games, start=1):
+        print(f"{index}. {game['name']} — {game['times_sold']} copies sold")
+
+    # Test for worst-selling games
+    print("\nTop 3 worst-selling Puzzle games:")
+    worst_puzzle_games = get_games_by_type_sorted("Adventure", 3, "worst")
+    for index, game in enumerate(worst_puzzle_games, start=1):
         print(f"{index}. {game['name']} — {game['times_sold']} copies sold")

@@ -173,8 +173,8 @@ tools: list[ChatCompletionToolParam] = [
     ChatCompletionToolParam(
         type="function",
         function={
-            "name": "get_top_games_by_type",
-            "description": "Retrieve the best-selling games of a specified type or genre.",
+            "name": "get_games_by_type_sorted",
+            "description": "Retrieve the best- or worst-selling games of a specified type or genre.",
             "parameters": {
                 "type": "object",
                 "properties": {
@@ -184,10 +184,15 @@ tools: list[ChatCompletionToolParam] = [
                     },
                     "top_n": {
                         "type": "integer",
-                        "description": "The number of top-selling games to return for the specified game type."
+                        "description": "The number of games to return for the specified game type."
+                    },
+                    "sort_order": {
+                        "type": "string",
+                        "enum": ["best", "worst"],
+                        "description": "'best' returns the highest-selling games; 'worst' returns the lowest-selling games."
                     }
                 },
-                "required": ["game_type", "top_n"]
+                "required": ["game_type", "top_n", "sort_order"]
             }
         }
     ),
@@ -235,10 +240,11 @@ def invoke_tool_handler(tool_call: ToolFunction):
     elif name == "get_game_type_by_name":
         return get_game_type_by_name(arguments["product_name"])
     
-    elif name == "get_top_games_by_type":
-        return get_top_games_by_type(
+    elif name == "get_games_by_type_sorted":
+        return get_games_by_type_sorted(
             game_type=arguments["game_type"],
-            top_n=arguments["top_n"]
+            top_n=arguments["top_n"],
+            sort_order=arguments["sort_order"]
         )
 
     else:

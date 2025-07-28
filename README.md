@@ -64,7 +64,6 @@ For these tests to be correctly configured the secret variables, `MONGO_URI`, `O
 In this section we list some improvements that can be applied to the project.
 
 ## General
-- Add description to every property, check every query to see if has the best name and description;
 - Add a few more queries queries;
 - Improve documentation;
 - List tools used when user provides query in the logs;
