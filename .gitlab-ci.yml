@@ -1,9 +1,8 @@
 stages:
-  - generate
-  - load
+  - parallel_tests
 
-generate_jsonl:
-  stage: generate
+test_generate_jsonl:
+  stage: parallel_tests
   image: python:3.10
   script:
     - echo "Installing dependencies..."
@@ -16,8 +15,8 @@ generate_jsonl:
     expire_in: 1 hour
   when: manual
 
-load_to_mongo:
-  stage: load
+test_load_to_mongo:
+  stage: parallel_tests
   image: docker:20.10.16
   services:
     - docker:dind
@@ -32,4 +31,23 @@ load_to_mongo:
     - docker ps -a
     - sleep 10
     - docker-compose exec python python3 -m database.load_jsonl_to_mongodb --mongo_client_uri mongodb://mongo:27017 --db_name product_db --collection_name products --jsonl_path /app/database/enriched_products.jsonl --index_config_path /app/database/index.config
+  when: manual
+
+test_mongo_queries:
+  stage: parallel_tests
+  image: docker:20.10.16
+  services:
+    - docker:dind
+  variables:
+    DOCKER_HOST: tcp://docker:2375/
+    DOCKER_DRIVER: overlay2
+  before_script:
+    - apk add --no-cache docker-compose python3 py3-pip
+  script:
+    - echo "Starting MongoDB with Docker Compose..."
+    - docker-compose -f .gitlab-docker-compose.yaml up -d
+    - docker ps -a
+    - sleep 10
+    - docker-compose exec python python3 -m database.load_jsonl_to_mongodb --mongo_client_uri mongodb://mongo:27017 --db_name product_db --collection_name products --jsonl_path /app/database/enriched_products.jsonl --index_config_path /app/database/index.config
+    - docker-compose exec python export MONGO_URI="mongodb://mongo:27017" && python3 -m database.test_queries
   when: manual
