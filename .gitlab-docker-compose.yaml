@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - mongo-net
+
+  python:
+    build: .
+    container_name: python-container
+    depends_on:
+      - mongo
+    networks:
+      - mongo-net
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: tail -f /dev/null   # keep container running
+    stdin_open: true            # enable interactive shell
+    tty: true                  # allocate tty
+
+volumes:
+  mongo_data:
+
+networks:
+  mongo-net:

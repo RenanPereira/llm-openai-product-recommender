@@ -12,7 +12,7 @@ from utils.common import (
     )
 
 
-def normalize_products(data: Dict[str, List[Dict[str, Any]]]) -> List[Dict[str, Any]]:
+def transform_product_data(data: Dict[str, List[Dict[str, Any]]]) -> List[Dict[str, Any]]:
     all_products = []
 
     for group, items in data.items():
@@ -141,12 +141,12 @@ def export_to_jsonl(products: List[Dict[str, Any]], output_path: str) -> None:
 
 
 def main(json_input: str, excel_input:str, output_file: str)-> None:
-    # Normalize the data
+    # Transform the data
     data_from_json = read_json_from_file(json_input)
     if data_from_json is not None:
-        structured_products = normalize_products(data_from_json)
+        structured_products = transform_product_data(data_from_json)
     else:
-        print("Failed to load data. Skipping normalization.")
+        print("Failed to load data. Skipping transforming the product data.")
         return
 
     # Parse the Excel to co-occurrence matrix

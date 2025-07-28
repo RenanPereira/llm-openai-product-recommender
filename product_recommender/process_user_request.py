@@ -1,5 +1,6 @@
 import os
 import json
+import argparse
 
 from openai import OpenAI
 from openai.types.chat.chat_completion_message_tool_call import Function as ToolFunction
@@ -84,12 +85,21 @@ def process_user_request(user_input: str):
     }
 
 
-if __name__ == "__main__":
-    response = process_user_request("What the 5 worst selling games?")
-    #response = process_user_request("I want to buy a game for my nephew, at Store A, who is 5 years old. We loved Super Mario Odyssey, but I cannot buy a game from this family as he already has all Super Mario games.")
+def main(user_request: str):
+    response = process_user_request(user_request)
     print(json.dumps(response, indent=2))
     print("\nSummary:\n")
     print(response["summary"])
 
-    print("\nRaw Results:\n")
-    print(json.dumps(response["raw_results"], indent=2))
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Get Nintendo Switch product recommendations from a Large Language Model agent based on selling data. Ask away!")
+    parser.add_argument("--user_request", help="User request")
+    args = parser.parse_args()
+
+    # If user_request is not provided, prompt for it interactively
+    if args.user_request is None:
+        print(parser.description)
+        args.user_request = input("Please enter your request: ")
+
+    main(args.user_request)
