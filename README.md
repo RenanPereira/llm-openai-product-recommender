@@ -64,11 +64,9 @@ For these tests to be correctly configured the secret variables, `MONGO_URI`, `O
 In this section we list some improvements that can be applied to the project.
 
 ## General
-- Improve product_recommender module;
 - Add description to every property, check every query to see if has the best name and description;
 - Add a few more queries queries;
 - Improve documentation;
-- Change `openai_model = "gpt-4-0613"` to enviroment variable;
 - List tools used when user provides query in the logs;
 - Improve parts of the python code (e.g., try using always input and output types, add more logging, add try/except blocks, etc);
 - Validate JSON structure before transforming the product data;
