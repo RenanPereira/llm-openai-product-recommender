@@ -62,17 +62,22 @@ tools: list[ChatCompletionToolParam] = [
     ChatCompletionToolParam(
         type="function",
         function={
-            "name": "get_top_sellers",
-            "description": "Retrieve the top-selling products across all categories.",
+            "name": "get_best_or_worst_sellers",
+            "description": "Retrieve the best- or worst-selling products across all categories.",
             "parameters": {
                 "type": "object",
                 "properties": {
                     "limit": {
                         "type": "integer",
-                        "description": "The maximum number of top-selling products to return, ranked by total sales volume."
+                        "description": "The number of products to return, sorted by total units sold."
+                    },
+                    "sort_order": {
+                        "type": "string",
+                        "enum": ["best", "worst"],
+                        "description": "'best' returns the highest-selling products; 'worst' returns the lowest-selling products."
                     }
                 },
-                "required": ["limit"]
+                "required": ["limit", "sort_order"]
             }
         }
     ),
@@ -223,8 +228,11 @@ def invoke_tool_handler(tool_call: ToolFunction):
             sort_order=arguments["sort_order"]
         )
 
-    elif name == "get_top_sellers":
-        return get_top_sellers(arguments["limit"])
+    elif name == "get_best_or_worst_sellers":
+        return get_best_or_worst_sellers(
+            limit=arguments["limit"],
+            sort_order=arguments["sort_order"]
+        )
 
     elif name == "get_games_for_age_sorted":
         return get_games_for_age_sorted(

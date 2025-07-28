@@ -80,3 +80,15 @@ if __name__ == "__main__":
     worst_puzzle_games = get_games_by_type_sorted("Adventure", 3, "worst")
     for index, game in enumerate(worst_puzzle_games, start=1):
         print(f"{index}. {game['name']} — {game['times_sold']} copies sold")
+
+    # Test: Best-selling products
+    print("\nTop 5 best-selling products:")
+    top_products = get_best_or_worst_sellers(5, "best")
+    for i, product in enumerate(top_products, start=1):
+        print(f"{i}. {product['name']} — {product['times_sold']} sold")
+
+    # Test: Worst-selling products
+    print("\nTop 5 worst-selling products:")
+    worst_products = get_best_or_worst_sellers(5, "worst")
+    for i, product in enumerate(worst_products, start=1):
+        print(f"{i}. {product['name']} — {product['times_sold']} sold")

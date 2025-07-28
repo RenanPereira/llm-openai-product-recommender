@@ -62,8 +62,16 @@ def get_solo_sales(product_name: str):
     return product.get("sold_alone", 0)
 
 
-def get_top_sellers(limit: int):
-    products = collection.find({}, {"_id": 0}).sort("times_sold", -1).limit(limit)
+def get_best_or_worst_sellers(limit: int, sort_order: str):
+    if sort_order not in ("best", "worst"):
+        raise ValueError("sort_order must be 'best' or 'worst'")
+    
+    if sort_order=="best":
+        sort_direction = -1
+    else:
+        sort_direction = 1
+    
+    products = collection.find({}, {"_id": 0}).sort("times_sold", sort_direction).limit(limit)
 
     return list(products)
 
