@@ -127,7 +127,7 @@ tools: list[ChatCompletionToolParam] = [
     ChatCompletionToolParam(
         type="function",
         function={
-            "name": "find_product_by_name",
+            "name": "get_product_by_name",
             "description": "Retrieve detailed information about a specific product by its name.",
             "parameters": {
                 "type": "object",
@@ -237,8 +237,8 @@ def invoke_tool_handler(tool_call: ToolFunction):
     elif name == "get_most_common_copurchases_with_any_product":
         return get_most_common_copurchases_with_any_product(arguments["top_n"])
 
-    elif name == "find_product_by_name":
-        return find_product_by_name(arguments["product_name"])
+    elif name == "get_product_by_name":
+        return get_product_by_name(arguments["product_name"])
 
     elif name == "get_solo_sales":
         return get_solo_sales(arguments["product_name"])

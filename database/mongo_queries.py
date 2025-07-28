@@ -46,7 +46,7 @@ def get_products_by_category_sorted(category: str, top_n: int, sort_order: str):
     return list(products)
 
 
-def find_product_by_name(product_name: str):
+def get_product_by_name(product_name: str):
     norm_name = normalize_name(product_name)
     product = collection.find_one({"normalized_name": norm_name}, {"_id": 0})
 

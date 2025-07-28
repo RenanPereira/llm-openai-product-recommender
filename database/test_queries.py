@@ -24,7 +24,7 @@ if __name__ == "__main__":
 
     # Find product by name
     print("\nProduct lookup for 'Mario Kart 8 Deluxe':")
-    product = find_product_by_name("Mario Kart 8 Deluxe")
+    product = get_product_by_name("Mario Kart 8 Deluxe")
     if product:
         print(f"- Found: {product['name']} (category: {product['category_group']})")
     else:
