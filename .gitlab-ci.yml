@@ -49,5 +49,5 @@ test_mongo_queries:
     - docker ps -a
     - sleep 10
     - docker-compose exec python python3 -m database.load_jsonl_to_mongodb --mongo_client_uri mongodb://mongo:27017 --db_name product_db --collection_name products --jsonl_path /app/database/enriched_products.jsonl --index_config_path /app/database/index.config
-    - docker-compose exec python export MONGO_URI="mongodb://mongo:27017" && python3 -m database.test_queries
+    - docker-compose exec -e MONGO_URI="mongodb://mongo:27017" python python3 -m database.test_queries
   when: manual
