@@ -68,9 +68,16 @@ def get_top_sellers(limit: int):
     return list(products)
 
 
-def get_top_games_for_age(direction: str, age: int, top_n: int):
+def get_games_for_age_sorted(direction: str, age: int, top_n: int, sort_order: str):
     if direction not in ("above", "below"):
         raise ValueError("Direction must be 'above' or 'below'")
+    if sort_order not in ("best", "worst"):
+        raise ValueError("sort_order must be 'best' or 'worst'")
+
+    if sort_order=="best":
+        sort_direction = -1
+    else:
+        sort_direction = 1
     
     operator = "$gte" if direction == "above" else "$lte"
 
@@ -79,7 +86,7 @@ def get_top_games_for_age(direction: str, age: int, top_n: int):
         "min_age": {operator: age}
     }
 
-    products = collection.find(query, {"_id": 0}).sort("times_sold", -1).limit(top_n)
+    products = collection.find(query, {"_id": 0}).sort("times_sold", sort_direction).limit(top_n)
 
     return list(products)
 
