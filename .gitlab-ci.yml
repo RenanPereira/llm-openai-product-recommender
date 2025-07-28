@@ -37,5 +37,5 @@ load_to_mongo:
     - . venv/bin/activate
     - pip install -r requirements.txt
     - echo "Running MongoDB interaction script..."
-    - python3 -m database.load_jsonl_to_mongodb --mongo_client_uri mongodb://localhost:27017 --db_name product_db --collection_name products --jsonl_path database/enriched_products.jsonl --index_config_path database/index.config
+    - python3 -m database.load_jsonl_to_mongodb --mongo_client_uri mongodb://mongo:27017 --db_name product_db --collection_name products --jsonl_path database/enriched_products.jsonl --index_config_path database/index.config
   when: manual
