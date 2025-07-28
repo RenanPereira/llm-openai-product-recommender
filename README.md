@@ -22,7 +22,7 @@ The next step is to load the data to the Mongo DB. This can be done by first ins
 ```
 docker-compose up -d
 ```
-The `docker-compose.yaml` provided also includes a container for Mongo Express, allowing an User Interface to analyze the database. Locally, access http://localhost:8081 for the Mongo DB express, user and password are defined in the `docker-compose.yaml`.
+The `docker-compose.yaml` provided also includes a container for Mongo Express, allowing an User Interface to analyze the database. Locally, access http://localhost:8081 for the Mongo DB express, user and password are defined in the `docker-compose.yaml`. It additionally includes a python container which is built from the `Dockerfile` in the root of the project. This python container can also be used to execute the code (use commands `docker-compose exec python ...`).
 
 The next step is to load the data in to the Mongo DB. After the Mongo client is up and running the data can be loaded to the DB executing the following command in the root folder of the project:
 ```
@@ -64,8 +64,8 @@ For these tests to be correctly configured the secret variables, `MONGO_URI`, `O
 In this section we list some improvements that can be applied to the project.
 
 ## General
-- Add a few more queries queries;
 - Improve documentation;
+- Add more queries queries;
 - List tools used when user provides query in the logs;
 - Improve parts of the python code (e.g., try using always input and output types, add more logging, add try/except blocks, etc);
 - Validate JSON structure before transforming the product data;
